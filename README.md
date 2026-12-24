@@ -1,8 +1,39 @@
 # Latitudes
 
-Poemas e histórias de Fabrício Figueiredo, em [iamfabri.com/latitudes](https://iamfabri.com/latitudes/). [English](#english)
+O espaço literário de Fabrício Figueiredo, em [iamfabri.com/latitudes](https://iamfabri.com/latitudes/): poemas em português e em inglês, histórias e outros textos que nascerem pelo caminho. [English](#english)
 
-HTML e CSS puros, sem nada para instalar: edite `index.html` e abra no navegador. Um push na `main` publica o site.
+## O que tem aqui
+
+- **Poemas:** cada um fica na língua em que foi escrito, sem tradução.
+- **Na Oficina:** o que ainda está sendo escrito, como *Profundas Latitudes*, coletânea de poemas que vai virar livro, e um romance policial ainda sem título.
+
+## Publicar um poema
+
+Crie um arquivo `.md` em `src/content/poems`:
+
+```markdown
+---
+title: "Título"
+date: 2016-01-13
+language: pt-BR
+---
+
+Cada linha do arquivo é um verso.
+Uma linha em branco começa outra estrofe.
+```
+
+`language` é `pt-BR` ou `en`. O mais recente aparece primeiro.
+
+## Rodar
+
+Feito com [Astro](https://astro.build). É preciso Node.js 24.
+
+```powershell
+npm ci
+npm run dev
+```
+
+Abra <http://localhost:4321/latitudes/>. Um push na `main` monta e publica o site. O repositório é público e guarda o histórico: só envie textos prontos para serem lidos.
 
 ## Direitos
 
@@ -12,9 +43,40 @@ Copyright © Fabrício Figueiredo. Todos os direitos reservados. Os textos não 
 
 ## English
 
-Poems and stories by Fabrício Figueiredo, at [iamfabri.com/latitudes](https://iamfabri.com/latitudes/). The texts are in Portuguese.
+The literary space of Fabrício Figueiredo, at [iamfabri.com/latitudes](https://iamfabri.com/latitudes/): poems in Portuguese and English, stories and whatever else gets written along the way.
 
-Plain HTML and CSS, nothing to install: edit `index.html` and open it in the browser. A push to `main` publishes the site.
+### What is here
+
+- **Poems:** each one stays in the language it was written in, untranslated.
+- **Na Oficina (in the workshop):** work in progress, such as *Profundas Latitudes*, a poetry collection that will become a book, and a crime novel that has no title yet.
+
+### Publish a poem
+
+Create one `.md` file in `src/content/poems`:
+
+```markdown
+---
+title: "Title"
+date: 2016-01-13
+language: en
+---
+
+Each line of the file is a verse.
+A blank line starts a new stanza.
+```
+
+`language` is `pt-BR` or `en`. The newest poem comes first.
+
+### Run
+
+Built with [Astro](https://astro.build). You need Node.js 24.
+
+```powershell
+npm ci
+npm run dev
+```
+
+Open <http://localhost:4321/latitudes/>. A push to `main` builds and publishes the site. The repository is public and keeps its history: only push texts that are ready to be read.
 
 ### Rights
 
