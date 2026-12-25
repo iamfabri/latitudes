@@ -5,7 +5,7 @@ O espaço literário de Fabrício Figueiredo, em [iamfabri.com/latitudes](https:
 ## O que tem aqui
 
 - **Poemas:** cada um fica na língua em que foi escrito, sem tradução.
-- **Na Oficina:** o que ainda está sendo escrito, como *Profundas Latitudes*, coletânea de poemas que vai virar livro, e um romance policial ainda sem título.
+- **Na Oficina:** o que ainda está sendo escrito, como *Profundas Latitudes*, coletânea de poemas que vai virar livro.
 
 ## Publicar um poema
 
@@ -48,7 +48,7 @@ The literary space of Fabrício Figueiredo, at [iamfabri.com/latitudes](https://
 ### What is here
 
 - **Poems:** each one stays in the language it was written in, untranslated.
-- **Na Oficina (in the workshop):** work in progress, such as *Profundas Latitudes*, a poetry collection that will become a book, and a crime novel that has no title yet.
+- **Na Oficina (in the workshop):** work in progress, such as *Profundas Latitudes*, a poetry collection that will become a book.
 
 ### Publish a poem
 
