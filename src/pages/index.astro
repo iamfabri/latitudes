@@ -1,14 +1,44 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection } from "astro:content";
 import "../styles/style.css";
 
-const poems = await Promise.all(
-  (await getCollection("poems"))
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-    .map(async (poem) => ({ ...poem.data, id: poem.id, Content: (await render(poem)).Content })),
-);
-const formatDate = (date: Date, language: string) =>
-  date.toLocaleDateString(language, { dateStyle: "long", timeZone: "UTC" });
+// Numa estrofe recuada, cada {…} começa onde o {…} anterior termina. Como a letra não tem largura fixa, o começo do
+// verso é medido com uma cópia invisível do trecho anterior, e o que vem antes da chave fica pendurado à esquerda.
+// In an indented stanza each {…} starts where the previous {…} ends. The face is proportional, so an invisible copy of
+// the earlier text sets the position, and whatever precedes the brace hangs to the left of that point.
+const chain = (verses: string[]) => {
+  const shaped = verses.some((verse) => /^ /.test(verse));
+  let before = "";
+  return {
+    shaped,
+    verses: verses.map((text) => {
+      const open = text.indexOf("{");
+      if (!shaped || open < 0) return { text };
+      const end = text.indexOf("}", open) + 1;
+      if (!before) {
+        before = text.slice(0, end);
+        return { text };
+      }
+      const link = { text, ghost: before, hang: text.slice(0, open), rest: text.slice(open) };
+      before += text.slice(open, end);
+      return link;
+    }),
+  };
+};
+
+// O poema aparece como foi escrito no arquivo: cada linha é um verso e uma linha em branco começa outra estrofe.
+// The poem shows as written in the file: each line is a verse and a blank line starts a new stanza.
+const poems = (await getCollection("poems"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((poem) => ({
+    ...poem.data,
+    id: poem.id,
+    stanzas: (poem.body ?? "")
+      .replace(/\r\n/g, "\n")
+      .trim()
+      .split(/\n(?:[ \t]*\n)+/)
+      .map((stanza) => chain(stanza.split("\n"))),
+  }));
 const asset = (name: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}/assets/${name}`;
 ---
 
@@ -51,11 +81,13 @@ const asset = (name: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}/
       </blockquote>
 
       <div id="poemas">
-        {poems.map(({ id, title, date, language, Content }) => (
+        {poems.map(({ id, title, language, stanzas }) => (
           <article id={id} class="poem" lang={language}>
             <h2>{title}</h2>
-            <Content />
-            <footer>Fabrício Figueiredo, <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, language)}</time></footer>
+            {stanzas.map(({ shaped, verses }) => (
+              <p class:list={{ shaped }}>{verses.map((verse, i) => <>{i > 0 && <br />}<span class="verse">{verse.ghost ? <><span class="ghost" data-before={verse.ghost}></span><span class="hang"><span>{verse.hang}</span></span>{verse.rest}</> : verse.text}</span></>)}</p>
+            ))}
+            <footer>Fabrício Figueiredo</footer>
           </article>
         ))}
       </div>
@@ -63,7 +95,7 @@ const asset = (name: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}/
       <section id="oficina">
         <h2>Na Oficina</h2>
         <ul>
-          <li><h3>Profundas Latitudes</h3><p>Coletânea de poemas em revisão, que vai virar livro.<br />© Fabrício Figueiredo. Todos os direitos reservados.</p></li>
+          <li><h3>Profundas Latitudes</h3><p>Poemas que atravessaram os anos, agora em revisão para virar livro.<br />© Fabrício Figueiredo. Todos os direitos reservados.</p></li>
           <li><h3>Romance Policial</h3><p>Ainda sem título.</p></li>
         </ul>
       </section>

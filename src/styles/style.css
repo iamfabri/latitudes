@@ -72,6 +72,7 @@ a:focus-visible, #theme:focus-visible { outline: 2px solid var(--red); outline-o
 cite { color: var(--soft); font-size: 0.9rem; font-style: normal; }
 h2 { font-weight: 400; font-style: italic; font-size: 2rem; color: var(--red); margin: 0 0 1rem; }
 .poem {
+  container-type: inline-size;
   padding: 3rem 1.5rem;
   background: var(--sheet);
   border: 1px solid var(--rule);
@@ -79,9 +80,24 @@ h2 { font-weight: 400; font-style: italic; font-size: 2rem; color: var(--red); m
   text-align: center;
 }
 .poem + .poem { margin-top: 3rem; }
-/* Each line of the file is a verse; a blank line starts a new stanza. */
-.poem p { font-size: 1.3rem; line-height: 1.85; margin: 0; white-space: pre-line; }
+/* Cada estrofe é um parágrafo e cada verso é um bloco. Um verso maior que a tela quebra em linhas que ficam
+   juntas; o espaço maior sempre marca o verso seguinte.
+   Each stanza is a paragraph and each verse is a block. A verse wider than the screen wraps into lines that
+   stay close together; the wider gap always marks the next verse. */
+.poem p { font-size: 1.3rem; margin: 0; }
 .poem p + p { margin-top: 1.5rem; }
+.verse { display: block; padding: 0.3em 0; line-height: 1.25; white-space: pre-wrap; }
+/* Estrofe com versos recuados: o desenho é do autor, então alinha à esquerda e centraliza o bloco. A letra é a mesma
+   do resto e só encolhe se o verso mais largo não couber.
+   A stanza with indented verses keeps the author's shape: left aligned, centred as one block, in the same face,
+   shrinking only when the widest verse would not fit. */
+.poem p.shaped { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; font-size: min(1.3rem, 8.2cqi); }
+.ghost::before { content: attr(data-before); visibility: hidden; white-space: pre; }
+.hang { position: relative; }
+.hang > span { position: absolute; right: 0; white-space: pre; }
+/* As quebras de linha servem a quem lê sem este estilo, como no modo leitura.
+   The line breaks are for readers without this style sheet, as in reader mode. */
+.poem br { display: none; }
 .poem footer { margin-top: 2rem; color: var(--soft); font-size: 0.95rem; }
 section { margin-top: 4rem; }
 ul { list-style: none; padding: 0; margin: 0; }

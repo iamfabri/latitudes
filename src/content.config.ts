@@ -6,7 +6,7 @@ const poems = defineCollection({
   loader: glob({ base: "./src/content/poems", pattern: "**/*.md" }),
   schema: z.object({
     title: z.string(),
-    date: z.coerce.date(),
+    order: z.number(),
     language: z.enum(["pt-BR", "en"]),
   }),
 });

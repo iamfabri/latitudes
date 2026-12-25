@@ -14,7 +14,7 @@ Crie um arquivo `.md` em `src/content/poems`:
 ```markdown
 ---
 title: "Título"
-date: 2016-01-13
+order: 1
 language: pt-BR
 ---
 
@@ -22,7 +22,7 @@ Cada linha do arquivo é um verso.
 Uma linha em branco começa outra estrofe.
 ```
 
-`language` é `pt-BR` ou `en`. O mais recente aparece primeiro.
+`order` é a posição na página: o menor número aparece primeiro. `language` é `pt-BR` ou `en`. O texto aparece como foi digitado, sem formatação Markdown, inclusive os espaços no começo do verso; numa estrofe com versos recuados, cada trecho entre chaves começa onde o anterior termina. Para um respiro dentro da estrofe, use uma linha só com um espaço inseparável (U+00A0).
 
 ## Rodar
 
@@ -57,7 +57,7 @@ Create one `.md` file in `src/content/poems`:
 ```markdown
 ---
 title: "Title"
-date: 2016-01-13
+order: 1
 language: en
 ---
 
@@ -65,7 +65,7 @@ Each line of the file is a verse.
 A blank line starts a new stanza.
 ```
 
-`language` is `pt-BR` or `en`. The newest poem comes first.
+`order` is the position on the page: the lowest number comes first. `language` is `pt-BR` or `en`. The text shows as typed, with no Markdown formatting, leading spaces included; in a stanza with indented verses, each part in braces starts where the previous one ends. For a gap inside a stanza, use a line holding only a non-breaking space (U+00A0).
 
 ### Run
 
