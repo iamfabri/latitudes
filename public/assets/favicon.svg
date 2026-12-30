@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Browser tab icon. -->
+  <rect width="32" height="32" rx="6" fill="#07070a"/>
+  <g fill="none" stroke-linecap="round" stroke-width="2.2">
+    <circle cx="16" cy="16" r="11.5" fill="#0b2415" stroke="#00ff41"/>
+    <path stroke="#00e0ff" d="M6.4 10.4q9.6 4 19.2 0M4.5 16q11.5 5 23 0M6.4 21.6q9.6 4 19.2 0"/>
+  </g>
+</svg>

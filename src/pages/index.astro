@@ -1,0 +1,146 @@
+---
+import { getCollection } from "astro:content";
+import "../styles/style.css";
+import Lantern from "../components/Lantern.astro";
+
+// Numa estrofe recuada, cada {…} começa onde o {…} anterior termina. Como a letra não tem largura fixa, o começo do
+// verso é medido com uma cópia invisível do trecho anterior, e o que vem antes da chave fica pendurado à esquerda.
+// In an indented stanza each {…} starts where the previous {…} ends. The face is proportional, so an invisible copy of
+// the earlier text sets the position, and whatever precedes the brace hangs to the left of that point.
+const chain = (verses: string[]) => {
+  const shaped = verses.some((verse) => /^ /.test(verse));
+  let before = "";
+  return {
+    shaped,
+    verses: verses.map((text) => {
+      const open = text.indexOf("{");
+      if (!shaped || open < 0) return { text };
+      const end = text.indexOf("}", open) + 1;
+      if (!before) {
+        before = text.slice(0, end);
+        return { text };
+      }
+      const link = { text, ghost: before, hang: text.slice(0, open), rest: text.slice(open) };
+      before += text.slice(open, end);
+      return link;
+    }),
+  };
+};
+
+// O poema aparece como foi escrito no arquivo: cada linha é um verso e uma linha em branco começa outra estrofe.
+// The poem shows as written in the file: each line is a verse and a blank line starts a new stanza.
+const poems = (await getCollection("poems"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((poem) => ({
+    ...poem.data,
+    id: poem.id,
+    stanzas: (poem.body ?? "")
+      .replace(/\r\n/g, "\n")
+      .trim()
+      .split(/\n(?:[ \t]*\n)+/)
+      .map((stanza) => chain(stanza.split("\n"))),
+  }));
+const asset = (name: string) => `${import.meta.env.BASE_URL.replace(/\/$/, "")}/assets/${name}`;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a1315" />
+    <title>Latitudes | Fabrício Figueiredo</title>
+    <meta name="description" content="Poemas e outras histórias de Fabrício Figueiredo." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Fabri" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Latitudes | Fabrício Figueiredo" />
+    <meta property="og:description" content="Poemas e outras histórias." />
+    <meta property="og:url" content="https://iamfabri.com/latitudes/" />
+    <meta property="og:image" content="https://iamfabri.com/latitudes/assets/share-latitudes.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Latitudes: poemas e outras histórias" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://iamfabri.com/latitudes/" />
+    <link rel="icon" href={asset("favicon.svg")} type="image/svg+xml" />
+    <script is:inline>
+      // Runs before the page is drawn, so the chosen theme never flashes, and again when Back restores the page.
+      // The blog shares this choice.
+      function applyTheme() {
+        try {
+          const theme = localStorage.getItem("theme");
+          if (!theme) return;
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#f4ecda" : "#1a1315";
+        } catch {}
+      }
+      applyTheme();
+      addEventListener("pageshow", applyTheme);
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/`}><Lantern /><span>Fabri</span> <em>latitudes</em></a>
+      <nav aria-label="Principal">
+        <a href="https://iamfabri.com/pt-br/">Início</a>
+        <button id="theme" class="control" type="button" aria-label="Tema claro ou escuro" title="Tema claro ou escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"></path></svg></button>
+      </nav>
+    </header>
+    <main>
+      <header class="masthead">
+        <p class="name">Fabrício Figueiredo</p>
+        <h1>Latitudes</h1>
+        <p class="who">Poemas e outras histórias.</p>
+        <nav aria-label="Seções">
+          <a href="#poemas">Poemas</a>
+          <a href="#oficina">Na Oficina</a>
+        </nav>
+      </header>
+
+      <blockquote class="epigraph">
+        <p>Não sou nada.<br />Nunca serei nada.<br />Não posso querer ser nada.<br />À parte isso, tenho em mim todos os sonhos do mundo.</p>
+        <cite>Fernando Pessoa (Álvaro de Campos), “Tabacaria”</cite>
+      </blockquote>
+
+      <div id="poemas">
+        {poems.map(({ id, title, language, stanzas }) => (
+          <article id={id} class="poem" lang={language}>
+            <h2>{title}</h2>
+            {stanzas.map(({ shaped, verses }) => (
+              <p class:list={{ shaped }}>{verses.map((verse, i) => <>{i > 0 && <br />}<span class="verse">{verse.ghost ? <><span class="ghost" data-before={verse.ghost}></span><span class="hang"><span>{verse.hang}</span></span>{verse.rest}</> : verse.text}</span></>)}</p>
+            ))}
+            <footer>Fabrício Figueiredo</footer>
+          </article>
+        ))}
+      </div>
+
+      <section id="oficina">
+        <h2>Na Oficina</h2>
+        <ul>
+          <li><h3>Profundas Latitudes</h3><p>Poemas que atravessaram os anos, agora em revisão para virar livro.</p></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>© Fabrício Figueiredo. Todos os direitos reservados. Proibida a reprodução sem autorização.</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/iamfabri/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/iamfabri" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://iamfabri.com/pt-br/" target="_blank" rel="noopener">iamfabri.com</a></li>
+        <li><a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/contact/`}>Contato</a></li>
+        <li><a href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/privacy/`}>Privacidade</a></li>
+      </ul>
+    </footer>
+    <script is:inline>
+      document.getElementById("theme").addEventListener("click", () => {
+        const root = document.documentElement;
+        const theme = root.dataset.theme === "light" ? "dark" : "light";
+        root.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#f4ecda" : "#1a1315";
+        try { localStorage.setItem("theme", theme); } catch {}
+      });
+    </script>
+    <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0e0088aa34c24d6bae50ff8787f3a145"}'></script>
+  </body>
+</html>

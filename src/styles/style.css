@@ -1,0 +1,161 @@
+/* Dark palette by default; data-theme="light" on the root element switches it. */
+:root {
+  --paper: #1a1315;
+  --sheet: #241a1d;
+  --ink: #e9dfcf;
+  --soft: #ab9e92;
+  --red: #e2938a;
+  --rule: #46363a;
+  --shadow: rgb(0 0 0 / 0.3);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --paper: #f4ecda;
+  --sheet: #fbf6ea;
+  --ink: #1f2433;
+  --soft: #5d5a52;
+  --red: #8c2f2a;
+  --rule: #d8cbae;
+  --shadow: rgb(31 36 51 / 0.07);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+/* Large screens: every size is in rem, so text and column grow together. */
+html { font-size: clamp(100%, 0.25rem + 0.6vw, 130%); }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+body {
+  margin: 0;
+  padding: 0 1.25rem 3rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.masthead, main { max-width: 40rem; margin-inline: auto; }
+.masthead {
+  padding-top: 2rem;
+  text-align: center;
+  border-bottom: 3px double var(--rule);
+}
+.masthead > h1:last-child { margin-bottom: 1rem; }
+.name {
+  margin: 0;
+  color: var(--soft);
+  font-variant: small-caps;
+  letter-spacing: 0.12em;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 11vw, 4rem);
+  font-weight: 400;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+}
+.who { margin: 0.5rem 0 1.5rem; color: var(--soft); }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.5rem; padding-bottom: 1rem; }
+a { color: var(--red); text-underline-offset: 0.25em; }
+#theme {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+}
+#theme svg { width: 1.2rem; height: 1.2rem; }
+a:focus-visible, #theme:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.epigraph { margin: 3rem 0; text-align: center; font-style: italic; font-size: 1.35rem; }
+.epigraph p { margin: 0; }
+cite { display: block; margin-top: 0.5rem; color: var(--soft); font-size: 0.9rem; font-style: normal; }
+h2 { font-weight: 400; font-style: italic; font-size: 2rem; color: var(--red); margin: 0 0 1rem; }
+.poem {
+  container-type: inline-size;
+  padding: 3rem 1.5rem;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  box-shadow: 6px 8px 0 var(--shadow);
+  text-align: center;
+}
+.poem + .poem { margin-top: 3rem; }
+/* Cada estrofe é um parágrafo e cada verso é um bloco. Um verso maior que a tela quebra em linhas que ficam
+   juntas; o espaço maior sempre marca o verso seguinte.
+   Each stanza is a paragraph and each verse is a block. A verse wider than the screen wraps into lines that
+   stay close together; the wider gap always marks the next verse. */
+.poem p { font-size: 1.3rem; margin: 0; }
+.poem p + p { margin-top: 1.5rem; }
+.verse { display: block; padding: 0.3em 0; line-height: 1.25; white-space: pre-wrap; }
+/* Estrofe com versos recuados: alinhada à esquerda e centralizada em bloco. A letra só encolhe quando a tela é
+   estreita demais para o verso.
+   A stanza with indented verses: left aligned and centred as one block. The text only shrinks when the screen is
+   too narrow for the verse. */
+.poem p.shaped { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; font-size: min(1.3rem, 8.2cqi); }
+.ghost::before { content: attr(data-before); visibility: hidden; white-space: pre; }
+.hang { position: relative; }
+.hang > span { position: absolute; right: 0; white-space: pre; }
+/* As quebras de linha servem a quem lê sem este estilo, como no modo leitura.
+   The line breaks are for readers without this style sheet, as in reader mode. */
+.poem br { display: none; }
+.poem footer { margin-top: 2rem; color: var(--soft); font-size: 0.95rem; }
+section { margin-top: 4rem; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { padding: 1rem 0; border-top: 1px solid var(--rule); }
+h3 { margin: 0; font-size: 1.25rem; }
+li p { margin: 0; color: var(--soft); }
+/* Contato e privacidade. / Contact and privacy. */
+.info { padding-top: 2rem; }
+.info h2 { font-size: 1.5rem; margin: 2rem 0 0.5rem; }
+.info ul { list-style: disc; padding-left: 1.25rem; }
+.info li { padding: 0.25rem 0; border: 0; }
+
+/* Top bar. */
+.topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; max-width: 52rem; margin-inline: auto; padding-block: 0.6rem; border-bottom: 1px solid var(--rule); }
+.topbar nav { align-items: center; padding: 0; }
+.topbar nav a { display: inline-block; padding-block: 0.6rem; }
+.brand { color: var(--ink); font-size: 1.35rem; font-weight: 700; text-decoration: none; }
+.brand em { color: var(--soft); font-weight: 400; }
+
+/* Header and footer layout. */
+.brand { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; }
+.lantern { width: 3rem; height: auto; flex: none; }
+.lantern-body { stroke: var(--red); fill: var(--paper); }
+.lantern-detail, .lantern-lens { stroke: var(--ink); }
+.lantern-lens { fill: var(--ink); }
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 2rem; max-width: 52rem; margin: 4rem auto 0; padding-block: 1rem; border-top: 1px solid var(--rule); color: var(--soft); font-size: 0.9rem; }
+.site-footer p { margin: 0; }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-footer li { padding: 0; border: 0; }
+.site-footer a { display: inline-block; padding-block: 0.6rem; }
+.topbar nav { margin-left: auto; }
+
+.info p { margin-bottom: 1rem; }
+
+/* Contact: the address and a copy button. */
+.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
+.mail a { font-size: 1.2rem; overflow-wrap: anywhere; }
+.copy-mail { min-height: 2.75rem; min-width: 6.5rem; padding: 0 1rem; border: 1px solid var(--rule); border-radius: 0.4rem; background: transparent; color: var(--ink); font: inherit; font-size: 0.95rem; cursor: pointer; }
+.copy-mail:hover { border-color: var(--red); }
+.copy-mail[hidden] { display: none; }
+
+@media (max-width: 26rem) {
+  .topbar { flex-wrap: nowrap; gap: 0.5rem; }
+  .topbar .lantern { width: 2.25rem; }
+  .topbar nav { gap: 0.75rem; }
+  .brand { gap: 0.35rem; }
+}
+
+@media (max-width: 22rem) {
+  .topbar { flex-wrap: wrap; }
+  .topbar .lantern { width: 1.75rem; }
+  .topbar .brand { font-size: 0.9rem; }
+  .topbar nav { gap: 0.5rem; }
+}
